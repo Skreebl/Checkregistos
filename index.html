@@ -159,7 +159,7 @@
   <div id="status"></div>
 
   <button id="reset" type="button">Nova ronda de análises: limpar todas as marcações</button>
-  <p class="hint">Use depois de os ficheiros terem sido enviados aos agrónomos.</p>
+  <p class="hint">As marcações limpam-se sozinhas à meia-noite. Use este botão para limpar antes, depois de enviar os ficheiros aos agrónomos.</p>
 </main>
 
 <script>
@@ -178,10 +178,22 @@
   ];
 
   const POLL_MS = 15000;   // як часто перевіряти зміни
+  const DAY_START_HOUR = 0; // о котрій годині починається нова доба (0 = опівночі)
   // ─────────────────────────────────────────────────────────────
 
   const BASE = DB_URL.replace(/\/+$/, "");
   const DEMO = !BASE;
+
+  // Відмітка діє лише в поточну добу; старіші вважаються знятими.
+  function dayStart() {
+    const d = new Date();
+    d.setHours(DAY_START_HOUR, 0, 0, 0);
+    if (d.getTime() > Date.now()) d.setDate(d.getDate() - 1);
+    return d.getTime();
+  }
+  function isFresh(data) {
+    return !!(data && data.done && data.at >= dayStart());
+  }
 
   const $list = document.getElementById("list");
   const $banner = document.getElementById("banner");
@@ -257,7 +269,7 @@
 
   function setRow(id, data) {
     const r = rows[id];
-    const done = !!(data && data.done);
+    const done = isFresh(data);
     r.input.checked = done;
     r.li.classList.toggle("done", done);
     r.when.textContent = done ? fmtWhen(data.at) : "";
