@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Análises da água: quem terminou</title>
+<style>
+  :root {
+    --bg: #eef3f1;
+    --card: #ffffff;
+    --ink: #14282b;
+    --muted: #5b6f72;
+    --line: #d3dedb;
+    --done: #1f7a4d;
+    --done-bg: #e3f3ea;
+    --on-done: #ffffff;
+    --wait: #b7791f;
+    --wait-bg: #fff4dc;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1b1d;
+      --card: #172629;
+      --ink: #e8f1ef;
+      --muted: #9bb0b2;
+      --line: #2a3d40;
+      --done: #4cc38a;
+      --done-bg: #12372a;
+      --on-done: #06241a;
+      --wait: #f0b84a;
+      --wait-bg: #3a2f12;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body {
+    margin: 0;
+    padding: 20px 16px 40px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.4;
+  }
+  main { max-width: 560px; margin: 0 auto; }
+
+  h1 { margin: 0 0 4px; font-size: 1.5rem; line-height: 1.2; }
+  .lead { margin: 0 0 18px; color: var(--muted); }
+
+  #banner {
+    padding: 16px 18px;
+    border-radius: 14px;
+    margin-bottom: 14px;
+    transition: background-color .25s, color .25s;
+  }
+  #banner.wait {
+    background: var(--wait-bg);
+    border-left: 6px solid var(--wait);
+  }
+  #banner.all {
+    background: var(--done);
+    color: var(--on-done);
+    border-left: 6px solid var(--done);
+  }
+  #banner .big { font-size: 1.45rem; font-weight: 700; line-height: 1.2; }
+  #banner .sub { margin-top: 4px; font-size: 1rem; }
+
+  ul { list-style: none; margin: 0; padding: 0; background: var(--card); border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+  li + li { border-top: 1px solid var(--line); }
+
+  .row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 34px 1fr auto;
+    align-items: center;
+    gap: 14px;
+    min-height: 68px;
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: background-color .2s;
+  }
+  .row input {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    margin: 0; opacity: 0; cursor: pointer;
+  }
+  .box {
+    width: 34px; height: 34px;
+    border: 2px solid var(--muted);
+    border-radius: 8px;
+    background: var(--card);
+    position: relative;
+    transition: background-color .15s, border-color .15s;
+  }
+  .box::after {
+    content: "";
+    position: absolute;
+    left: 10px; top: 4px;
+    width: 9px; height: 18px;
+    border: solid var(--on-done);
+    border-width: 0 4px 4px 0;
+    transform: rotate(45deg) scale(0);
+    transition: transform .15s;
+  }
+  li.done .row { background: var(--done-bg); }
+  li.done .box { background: var(--done); border-color: var(--done); }
+  li.done .box::after { transform: rotate(45deg) scale(1); }
+  .row input:focus-visible ~ .box { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+  .name { font-size: 1.15rem; font-weight: 600; }
+  .when { font-size: .9rem; color: var(--muted); text-align: right; }
+  li.done .when { color: var(--done); font-weight: 600; }
+  li.pending .row { opacity: .6; }
+
+  #status { margin: 14px 2px 0; font-size: .9rem; color: var(--muted); min-height: 1.3em; }
+  #status.err { color: #c0392b; font-weight: 600; }
+  @media (prefers-color-scheme: dark) { #status.err { color: #ff8a7a; } }
+
+  #demo {
+    margin: 0 0 14px; padding: 10px 14px; border-radius: 10px;
+    background: var(--wait-bg); border: 1px dashed var(--wait);
+    font-size: .9rem;
+  }
+  #demo[hidden] { display: none; }
+
+  #reset {
+    margin-top: 26px;
+    padding: 12px 16px;
+    font: inherit; font-size: .95rem;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  #reset:hover { border-color: var(--muted); }
+  #reset:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .hint { margin: 6px 2px 0; font-size: .85rem; color: var(--muted); }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Análises da água: quem terminou</h1>
+  <p class="lead">Quando terminar de registar os dados no seu ficheiro, assinale a sua estação de rega.</p>
+
+  <p id="demo" hidden>Modo de teste: as marcações só são visíveis neste dispositivo. Para serem partilhadas, indique o <code>DB_URL</code> no código da página.</p>
+
+  <div id="banner" class="wait" role="status" aria-live="polite">
+    <div class="big">A carregar…</div>
+    <div class="sub"></div>
+  </div>
+
+  <ul id="list"></ul>
+
+  <div id="status"></div>
+
+  <button id="reset" type="button">Nova ronda de análises: limpar todas as marcações</button>
+  <p class="hint">Use depois de os ficheiros terem sido enviados aos agrónomos.</p>
+</main>
+
+<script>
+  // ── Налаштування ─────────────────────────────────────────────
+  // Адреса Firebase Realtime Database, наприклад:
+  // "https://my-project-default-rtdb.europe-west1.firebasedatabase.app"
+  // Якщо порожньо — сторінка працює в тестовому режимі (тільки на цьому пристрої).
+  const DB_URL = "https://registo-de-rega-22aea-default-rtdb.europe-west1.firebasedatabase.app";
+
+  const STATIONS = [
+    { id: "alcaria-viveiro", name: "Alcaria - VIVEIRO" },
+    { id: "alcaria-nova",    name: "Alcaria - NOVA" },
+    { id: "taliscas",        name: "Taliscas" },
+    { id: "complettec",      name: "Complettec" },
+    { id: "famidan",         name: "Famidan" }
+  ];
+
+  const POLL_MS = 15000;   // як часто перевіряти зміни
+  // ─────────────────────────────────────────────────────────────
+
+  const BASE = DB_URL.replace(/\/+$/, "");
+  const DEMO = !BASE;
+
+  const $list = document.getElementById("list");
+  const $banner = document.getElementById("banner");
+  const $status = document.getElementById("status");
+  const rows = {};
+  const pending = new Set();
+
+  // ── Сховище ──────────────────────────────────────────────────
+  function demoRead() {
+    try { return JSON.parse(localStorage.getItem("irrigation-status") || "{}"); }
+    catch (e) { return {}; }
+  }
+  function demoWrite(obj) {
+    try { localStorage.setItem("irrigation-status", JSON.stringify(obj)); } catch (e) {}
+  }
+
+  async function loadStatus() {
+    if (DEMO) return demoRead();
+    const r = await fetch(BASE + "/status.json", { cache: "no-store" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return (await r.json()) || {};
+  }
+
+  async function saveStation(id, value) {
+    if (DEMO) {
+      const s = demoRead();
+      if (value) s[id] = value; else delete s[id];
+      demoWrite(s);
+      return;
+    }
+    const r = await fetch(BASE + "/status/" + id + ".json", {
+      method: "PUT",
+      body: JSON.stringify(value)
+    });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+  }
+
+  async function clearStatus() {
+    if (DEMO) { demoWrite({}); return; }
+    const r = await fetch(BASE + "/status.json", { method: "PUT", body: "null" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+  }
+
+  // ── Відображення ─────────────────────────────────────────────
+  function fmtWhen(ts) {
+    if (!ts) return "";
+    const d = new Date(ts);
+    const now = new Date();
+    const time = d.toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit" });
+    if (d.toDateString() === now.toDateString()) return "hoje, " + time;
+    const date = d.toLocaleDateString("pt-PT", { day: "2-digit", month: "2-digit" });
+    return date + ", " + time;
+  }
+
+  function buildRows() {
+    STATIONS.forEach(function (s) {
+      const li = document.createElement("li");
+      li.innerHTML =
+        '<label class="row">' +
+          '<input type="checkbox">' +
+          '<span class="box" aria-hidden="true"></span>' +
+          '<span class="name"></span>' +
+          '<span class="when"></span>' +
+        '</label>';
+      li.querySelector(".name").textContent = s.name;
+      const input = li.querySelector("input");
+      input.setAttribute("aria-label", s.name + ": concluído");
+      input.addEventListener("change", function () { onToggle(s, input); });
+      $list.appendChild(li);
+      rows[s.id] = { li: li, input: input, when: li.querySelector(".when") };
+    });
+  }
+
+  function setRow(id, data) {
+    const r = rows[id];
+    const done = !!(data && data.done);
+    r.input.checked = done;
+    r.li.classList.toggle("done", done);
+    r.when.textContent = done ? fmtWhen(data.at) : "";
+    return done;
+  }
+
+  function apply(status) {
+    let doneCount = 0;
+    const waiting = [];
+    STATIONS.forEach(function (s) {
+      if (pending.has(s.id)) {
+        if (rows[s.id].input.checked) doneCount++; else waiting.push(s.name);
+        return;
+      }
+      if (setRow(s.id, status[s.id])) doneCount++; else waiting.push(s.name);
+    });
+
+    const big = $banner.querySelector(".big");
+    const sub = $banner.querySelector(".sub");
+    if (waiting.length === 0) {
+      $banner.className = "all";
+      big.textContent = "Todos terminaram";
+      sub.textContent = "Já pode enviar os ficheiros aos agrónomos.";
+    } else {
+      $banner.className = "wait";
+      big.textContent = "Terminaram " + doneCount + " de " + STATIONS.length;
+      sub.textContent = "Ainda faltam: " + waiting.join(", ") + ".";
+    }
+  }
+
+  function setStatus(text, isError) {
+    $status.textContent = text;
+    $status.className = isError ? "err" : "";
+  }
+
+  // ── Дії ──────────────────────────────────────────────────────
+  async function onToggle(station, input) {
+    const wantDone = input.checked;
+
+    if (!wantDone && !confirm("Remover a marcação de «" + station.name + "»?")) {
+      input.checked = true;
+      return;
+    }
+
+    const value = wantDone ? { done: true, at: Date.now() } : null;
+    pending.add(station.id);
+    rows[station.id].li.classList.add("pending");
+    setRow(station.id, value);
+
+    try {
+      await saveStation(station.id, value);
+      setStatus("Guardado.");
+    } catch (e) {
+      setRow(station.id, wantDone ? null : { done: true, at: Date.now() });
+      setStatus("Não foi possível guardar. Verifique a ligação à internet e tente novamente.", true);
+    } finally {
+      pending.delete(station.id);
+      rows[station.id].li.classList.remove("pending");
+      refresh();
+    }
+  }
+
+  async function refresh() {
+    try {
+      const status = await loadStatus();
+      apply(status);
+      if (!$status.classList.contains("err") || $status.textContent.indexOf("Sem ligação") === 0) {
+        setStatus("Atualizado às " + new Date().toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit" }));
+      }
+    } catch (e) {
+      setStatus("Sem ligação à base de dados. As marcações podem estar desatualizadas.", true);
+    }
+  }
+
+  document.getElementById("reset").addEventListener("click", async function () {
+    if (!confirm("Limpar as marcações de todas as estações?")) return;
+    try {
+      await clearStatus();
+      setStatus("Todas as marcações foram limpas.");
+    } catch (e) {
+      setStatus("Não foi possível limpar. Tente novamente.", true);
+    }
+    refresh();
+  });
+
+  // ── Старт ────────────────────────────────────────────────────
+  document.getElementById("demo").hidden = !DEMO;
+  buildRows();
+  refresh();
+  setInterval(refresh, POLL_MS);
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) refresh();
+  });
+</script>
+</body>
+</html>
