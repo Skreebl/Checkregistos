@@ -16,6 +16,8 @@
     --on-done: #ffffff;
     --wait: #b7791f;
     --wait-bg: #fff4dc;
+    --send: #d9480f;
+    --on-send: #ffffff;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -29,6 +31,8 @@
       --on-done: #06241a;
       --wait: #f0b84a;
       --wait-bg: #3a2f12;
+      --send: #ffa94d;
+      --on-send: #2b1200;
     }
   }
 
@@ -137,8 +141,53 @@
   #reset:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
   .hint { margin: 6px 2px 0; font-size: .85rem; color: var(--muted); }
 
+  #send {
+    display: block; width: 100%;
+    margin: 0 0 14px; padding: 18px 16px;
+    font: inherit; color: var(--on-send);
+    background: var(--send);
+    border: 0; border-radius: 14px;
+    cursor: pointer;
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  #send[hidden] { display: none; }
+  #send .t { display: block; font-size: 2rem; font-weight: 800; line-height: 1.1; letter-spacing: .02em; }
+  #send .s { display: block; margin-top: 6px; font-size: .9rem; font-weight: 500; }
+  #send:hover { filter: brightness(1.08); }
+  #send:active { transform: scale(.98); }
+  #send:disabled { opacity: .6; animation: none; cursor: default; }
+  #send:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(217, 72, 15, .5); }
+    50% { box-shadow: 0 0 0 12px rgba(217, 72, 15, 0); }
+  }
+
+  #fx {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 1000;
+    background: rgba(5, 8, 25, .62);
+    opacity: 0; transition: opacity .4s;
+  }
+  #fx.on { opacity: 1; }
+  #cheer {
+    position: fixed; left: 50%; top: 40%;
+    transform: translate(-50%, -50%);
+    width: 90%; text-align: center;
+    font-size: clamp(2rem, 9vw, 4rem); font-weight: 800; line-height: 1.1;
+    color: #fff; text-shadow: 0 2px 16px rgba(0, 0, 0, .7);
+    pointer-events: none; z-index: 1001; opacity: 0;
+  }
+  #cheer.show { animation: cheer 3.4s ease-out forwards; }
+  @keyframes cheer {
+    0%   { opacity: 0; transform: translate(-50%, -50%) scale(.6); }
+    15%  { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
+    25%  { transform: translate(-50%, -50%) scale(1); }
+    80%  { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; }
+    * { transition: none !important; animation: none !important; }
   }
 </style>
 </head>
@@ -154,6 +203,11 @@
     <div class="sub"></div>
   </div>
 
+  <button id="send" type="button" hidden>
+    <span class="t">ENVIADO!!!</span>
+    <span class="s">Carregue só depois de enviar os ficheiros aos agrónomos</span>
+  </button>
+
   <ul id="list"></ul>
 
   <div id="status"></div>
@@ -161,6 +215,8 @@
   <button id="reset" type="button">Nova ronda de análises: limpar todas as marcações</button>
   <p class="hint">As marcações limpam-se sozinhas à meia-noite. Use este botão para limpar antes, depois de enviar os ficheiros aos agrónomos.</p>
 </main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="cheer" aria-hidden="true">Enviado!<br>Obrigado a todos!</div>
 
 <script>
   // ── Налаштування ─────────────────────────────────────────────
@@ -198,6 +254,7 @@
   const $list = document.getElementById("list");
   const $banner = document.getElementById("banner");
   const $status = document.getElementById("status");
+  const $send = document.getElementById("send");
   const rows = {};
   const pending = new Set();
 
@@ -289,7 +346,16 @@
 
     const big = $banner.querySelector(".big");
     const sub = $banner.querySelector(".sub");
-    if (waiting.length === 0) {
+    const allDone = waiting.length === 0;
+    const sent = status._sent;
+    const sentFresh = allDone && !!(sent && sent.at >= dayStart());
+    $send.hidden = !(allDone && !sentFresh);
+
+    if (sentFresh) {
+      $banner.className = "all";
+      big.textContent = "Ficheiros enviados";
+      sub.textContent = "Enviados às " + hhmm(sent.at) + ". Não é preciso enviar de novo.";
+    } else if (allDone) {
       $banner.className = "all";
       big.textContent = "Todos terminaram";
       sub.textContent = "Já pode enviar os ficheiros aos agrónomos.";
@@ -306,6 +372,158 @@
   }
 
   // ── Дії ──────────────────────────────────────────────────────
+  // ── Святкування: фанфари і салют ─────────────────────────────
+  function hhmm(ts) {
+    return new Date(ts).toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit" });
+  }
+
+  let audioCtx = null;
+  function unlockAudio() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audioCtx = audioCtx || new AC();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+    } catch (e) {}
+  }
+
+  function fanfare() {
+    try {
+      unlockAudio();
+      if (!audioCtx) return;
+      const ac = audioCtx, t0 = ac.currentTime + 0.05;
+
+      const master = ac.createGain();
+      master.gain.value = 0.22;
+      master.connect(ac.destination);
+      const filter = ac.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.value = 2400;
+      filter.connect(master);
+
+      function note(freq, start, dur, vol) {
+        [0, 4].forEach(function (detune) {
+          const o = ac.createOscillator();
+          o.type = "sawtooth";
+          o.frequency.value = freq;
+          o.detune.value = detune;
+          const g = ac.createGain();
+          const a = t0 + start, b = a + dur;
+          g.gain.setValueAtTime(0, a);
+          g.gain.linearRampToValueAtTime(vol, a + 0.03);
+          g.gain.setValueAtTime(vol, Math.max(a + 0.03, b - 0.1));
+          g.gain.linearRampToValueAtTime(0, b);
+          o.connect(g);
+          g.connect(filter);
+          o.start(a);
+          o.stop(b + 0.02);
+        });
+      }
+
+      // «та-та-та-ТААА, та-та-ТААААА»
+      note(392.00, 0.00, 0.15, 0.5);
+      note(392.00, 0.18, 0.15, 0.5);
+      note(392.00, 0.36, 0.15, 0.5);
+      note(523.25, 0.54, 0.55, 0.6);
+      note(523.25, 1.15, 0.15, 0.5);
+      note(659.25, 1.33, 0.15, 0.5);
+      [523.25, 659.25, 783.99, 1046.5].forEach(function (f) { note(f, 1.52, 1.1, 0.35); });
+
+      // хлопки салюту
+      for (let i = 0; i < 9; i++) {
+        const len = Math.floor(ac.sampleRate * 0.25);
+        const buf = ac.createBuffer(1, len, ac.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let k = 0; k < len; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / len, 3);
+        const s = ac.createBufferSource();
+        s.buffer = buf;
+        const g = ac.createGain();
+        g.gain.value = 0.5;
+        s.connect(g);
+        g.connect(master);
+        s.start(t0 + 0.7 + i * 0.4);
+      }
+    } catch (e) {}
+  }
+
+  function fireworks(duration, done) {
+    const c = document.getElementById("fx");
+    const ctx = c.getContext("2d");
+    const dpr = window.devicePixelRatio || 1;
+    const W = window.innerWidth, H = window.innerHeight;
+    c.width = W * dpr;
+    c.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const parts = [];
+    function burst() {
+      const x = W * (0.15 + Math.random() * 0.7);
+      const y = H * (0.12 + Math.random() * 0.4);
+      const hue = Math.random() * 360;
+      for (let i = 0; i < 80; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const sp = 1.5 + Math.random() * 5;
+        parts.push({
+          x: x, y: y,
+          vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+          life: 1, hue: hue + Math.random() * 40, r: 1.5 + Math.random() * 2
+        });
+      }
+    }
+
+    const start = performance.now();
+    let last = start, nextBurst = start;
+    function frame(now) {
+      const dt = Math.min(2.5, (now - last) / 16.7);
+      last = now;
+      const elapsed = now - start;
+      if (elapsed < duration && now >= nextBurst) {
+        burst();
+        nextBurst = now + 280 + Math.random() * 250;
+      }
+
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.fillStyle = "rgba(0,0,0,0.22)";
+      ctx.fillRect(0, 0, W, H);
+      ctx.globalCompositeOperation = "lighter";
+
+      const drag = Math.pow(0.985, dt);
+      for (let i = parts.length - 1; i >= 0; i--) {
+        const p = parts[i];
+        p.vx *= drag;
+        p.vy = p.vy * drag + 0.07 * dt;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.life -= 0.012 * dt;
+        if (p.life <= 0) { parts.splice(i, 1); continue; }
+        ctx.fillStyle = "hsla(" + p.hue + ",100%,60%," + p.life + ")";
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (elapsed < duration || parts.length) {
+        requestAnimationFrame(frame);
+      } else {
+        ctx.clearRect(0, 0, W, H);
+        if (done) done();
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function celebrate() {
+    fanfare();
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const fx = document.getElementById("fx");
+    const cheer = document.getElementById("cheer");
+    fx.classList.add("on");
+    cheer.classList.remove("show");
+    void cheer.offsetWidth;
+    cheer.classList.add("show");
+    fireworks(5000, function () { fx.classList.remove("on"); });
+  }
+
   async function onToggle(station, input) {
     const wantDone = input.checked;
 
@@ -321,6 +539,7 @@
 
     try {
       await saveStation(station.id, value);
+      if (!wantDone) await saveStation("_sent", null);
       setStatus("Guardado.");
     } catch (e) {
       setRow(station.id, wantDone ? null : { done: true, at: Date.now() });
@@ -343,6 +562,28 @@
       setStatus("Sem ligação à base de dados. As marcações podem estar desatualizadas.", true);
     }
   }
+
+  $send.addEventListener("click", async function () {
+    if (!confirm("Confirma que os ficheiros já foram enviados aos agrónomos?")) return;
+    unlockAudio();              // потрібно зробити до будь-яких запитів у мережу
+    $send.disabled = true;
+    try {
+      const st = await loadStatus();
+      if (st._sent && st._sent.at >= dayStart()) {
+        setStatus("Já foi marcado como enviado às " + hhmm(st._sent.at) + ".");
+        apply(st);
+        return;
+      }
+      await saveStation("_sent", { at: Date.now() });
+      celebrate();
+      setStatus("Marcado como enviado.");
+    } catch (e) {
+      setStatus("Não foi possível guardar. Verifique a ligação à internet e tente novamente.", true);
+    } finally {
+      $send.disabled = false;
+    }
+    refresh();
+  });
 
   document.getElementById("reset").addEventListener("click", async function () {
     if (!confirm("Limpar as marcações de todas as estações?")) return;
