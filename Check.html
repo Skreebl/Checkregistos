@@ -78,13 +78,15 @@
 
   /* ── Cabeçalho + estado de sincronização ────────── */
   header.top {
-    display: flex; flex-wrap: wrap;
-    align-items: flex-start; justify-content: space-between;
-    gap: 10px 20px;
+    display: flex; flex-direction: column;
+    align-items: center;
+    gap: 12px;
     margin-bottom: 20px;
+    text-align: center;
   }
-  h1 { margin: 0 0 4px; font-size: 1.65rem; line-height: 1.2; letter-spacing: -.01em; }
-  .lead { margin: 0; color: var(--muted); font-size: 1.02rem; max-width: 34em; }
+  header.top > div:first-child { text-align: center; }
+  h1 { margin: 0 0 4px; font-size: 1.65rem; line-height: 1.2; letter-spacing: -.01em; text-align: center; }
+  .lead { margin: 0 auto; color: var(--muted); font-size: 1.02rem; max-width: 34em; text-align: center; }
 
   #sync {
     display: inline-flex; align-items: center; gap: 8px;
@@ -124,9 +126,24 @@
   /* ── Esquema principal: painel + estações ───────── */
   .layout { display: grid; gap: 20px; }
   @media (min-width: 920px) {
-    .layout { grid-template-columns: 1fr 350px; align-items: start; }
-    #panel { position: sticky; top: 22px; grid-column: 2; grid-row: 1; }
-    .layout > section:not(#panel) { grid-column: 1; grid-row: 1; }
+    .layout {
+      grid-template-columns: 1fr 350px;
+      grid-template-rows: auto 1fr;
+      align-items: stretch;
+    }
+    /* A secção das estações expõe o cabeçalho e a lista como itens
+       da grelha, para o painel ficar exatamente na linha da lista:
+       topo com o primeiro cartão e fundo com o último. */
+    .layout > section:not(#panel) { display: contents; }
+    .stations-head { grid-column: 1; grid-row: 1; }
+    ul#list { grid-column: 1; grid-row: 2; align-self: start; }
+    #panel {
+      grid-column: 2; grid-row: 2;
+      align-self: stretch;
+      height: 100%;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    #panel .panel-flex { flex: 1; justify-content: center; }
   }
 
   /* ── Painel de resumo ───────────────────────────── */
@@ -256,13 +273,27 @@
   .when { font-size: .82rem; color: var(--muted); white-space: nowrap; min-height: 1em; }
 
   /* ── Linha de estado e ações secundárias ────────── */
-  #status { margin: 16px 2px 0; font-size: .92rem; color: var(--muted); min-height: 1.3em; }
+  #status { margin: 16px 2px 0; font-size: .92rem; color: var(--muted); min-height: 1.3em; text-align: center; }
   #status.err { color: var(--err); font-weight: 600; }
   .actions {
     display: flex; flex-wrap: wrap; gap: 14px 28px;
     margin-top: 18px;
+    justify-content: center;
+    text-align: center;
   }
-  .action-group { max-width: 420px; }
+  .action-group { max-width: 420px; text-align: center; margin-inline: auto; }
+  #fx-toggle {
+    min-height: 44px;
+    padding: 12px 16px;
+    font: inherit; font-size: .95rem;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  #fx-toggle:hover { border-color: var(--muted); }
+  #fx-toggle:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
   #reset {
     min-height: 44px;
     padding: 12px 16px;
@@ -276,7 +307,7 @@
   #reset:hover { border-color: var(--muted); }
   #reset:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
   #reset:disabled { opacity: .55; cursor: default; }
-  .hint { margin: 6px 2px 0; font-size: .86rem; color: var(--muted); }
+  .hint { margin: 6px 2px 0; font-size: .86rem; color: var(--muted); text-align: center; }
 
   /* ── Toast de desfazer (fixo, não deforma a página) */
   #toast {
@@ -437,6 +468,10 @@
       <button id="reset" type="button" disabled>Nova ronda de análises: limpar todas as marcações</button>
       <p class="hint">As marcações limpam-se sozinhas à meia-noite. Use este botão para limpar antes, depois de enviar os ficheiros aos agrónomos.</p>
     </div>
+    <div class="action-group">
+      <button id="fx-toggle" type="button" aria-pressed="true">Som e animação: Ligado</button>
+      <p class="hint">Liga ou desliga a fanfarra e o fogo de artifício ao carregar em ENVIADO.</p>
+    </div>
   </div>
 </main>
 
@@ -544,6 +579,21 @@
   var $status = document.getElementById("status");
   var $send = document.getElementById("send");
   var $reset = document.getElementById("reset");
+  var $fxToggle = document.getElementById("fx-toggle");
+  var FX_KEY = "checkregistos-som-animacao";
+  var fxEnabled = true;
+  try { fxEnabled = window.localStorage.getItem(FX_KEY) !== "off"; } catch (e) {}
+  function renderFxToggle() {
+    $fxToggle.textContent = "Som e animação: " + (fxEnabled ? "Ligado" : "Desligado");
+    $fxToggle.setAttribute("aria-pressed", fxEnabled ? "true" : "false");
+  }
+  renderFxToggle();
+  $fxToggle.addEventListener("click", function () {
+    fxEnabled = !fxEnabled;
+    try { window.localStorage.setItem(FX_KEY, fxEnabled ? "on" : "off"); } catch (e) {}
+    renderFxToggle();
+  });
+
   var $toast = document.getElementById("toast");
   var $toastText = document.getElementById("toast-text");
   var $toastUndo = document.getElementById("toast-undo");
@@ -868,7 +918,7 @@
   }
 
   function doSend() {
-    unlockAudio(); // tem de ser dentro do gesto do utilizador, antes de qualquer espera
+    if (fxEnabled) unlockAudio(); // tem de ser dentro do gesto do utilizador, antes de qualquer espera
     sending = true;
     setSync("saving", "A guardar…");
     syncControls();
@@ -1084,14 +1134,16 @@
   }
 
   function celebrate() {
-    fanfare();
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var fx = document.getElementById("fx");
     var cheer = document.getElementById("cheer");
-    fx.classList.add("on");
+    // A mensagem aparece sempre; som e fogo de artifício só se estiverem ligados.
     cheer.classList.remove("show");
     void cheer.offsetWidth;
     cheer.classList.add("show");
+    if (!fxEnabled) return;
+    fanfare();
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var fx = document.getElementById("fx");
+    fx.classList.add("on");
     fireworks(5000, function () { fx.classList.remove("on"); });
   }
 
