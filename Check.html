@@ -1,0 +1,1145 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Checklist partilhado das análises da água: qual das cinco estações de rega já terminou de registar os dados.">
+<meta name="theme-color" content="#173f4d" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1210" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Checkregistos">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314663a'/%3E%3Cpath d='M32 7C32 7 12 27 12 40A20 20 0 0 0 52 40C52 27 32 7 32 7Z' fill='%23fff'/%3E%3Cpath d='M22 39l7 7 14-15' fill='none' stroke='%2314663a' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADQklEQVR42u3dy3HbShRFUQoxSMnI+cgxOSBHoyQ84Mz6GGw04L7nrj189VylAhYO/+TT89vrTfqszSEQHIJDcAgOwSE4BIfgEByCQ4JDcAgOwSE4BIfgEByCQ3BIcAgOwSE4BIfgEByCQ3AIDgkOwSE4BIfgEByCo0Dvv347CHAIjsdnw3jAITiG7m0YDzgEx9CDFOMBh+B4cDaMBxyCY2g2jAccguPAMHQeD8shOA5MQtvxsByC49gY9BwPyyE4Ds9Aw/GwHIJjxgB0Gw/LITgmXfqtxsNyCI55F32f8bAcao9j7uXeZDwsh3rjOONC7zAelkONcZx3icePh+VQVxxnX9zZ42E51BLHNZd18HhYDvXDceUFnToelkNf9vT89mozZvXy84flIKPF7ctGBh/5ONY5KzE+NjL4SMax5pkI8LGRwUcmjvWPfmkfGxn+zjQctY54UR+ePlcWjooXYsW/eXOU/eVuVs4q7MW2wjhWu/juMvb7qDUelmPOZkTuBxzTbk3yfFTCsc4mf+Vgj49CtyyWY/I90KT9KINjkQtuz7n/5/9TZTwsR/5DKjhWmQ1vEyQjXwYcZNTH8X+P+xkySkiyHDYDjtNkBLc5wQf/oa9gqC1jwAcZ4TiGXzUlIxzH8KumZITjGH7VlIxwHMOvmpIRjmP4VVMy8nHsPHljj2/9xlv55yoGfFz/NGiJp9cy75A+5KPzE+RNH8pOvH3pKePmG4zJaIrj+KntLKMSjuF7cAue4Cov9voZL7MRgePIBbfOO7UKvUfEjw7bDDh2n3UyquI4vsnfn/uzZdR632HH95B+FHD/Lzbjr0r+pEbRs1ju7cqbo+xvdrOiNjhqXYhFP/9SeDmqHPG6n4yqfbOy/nEv/Zm58vc5Vj761T9NmXCHdM1zEPA525BHK6udiYxPYOc8lF3nfMR8Nj/qeY4VzoqvmuQjX8Yt8ufK7138+ovvPjchjWQkL8c1E5L9vVD5OM5Q0uS7whrhmEKk1VfItcPxqJXOXyjYHYc6PloRHIJDcAgOwSE4BIfgkOAQHIJDcAgOwSE4BIfgEBwSHIJDcAgOwSE4BIfgEByCQ3BIcAgOwSE4BIfgEByCQ7H9AeGGRJqIqyxXAAAAAElFTkSuQmCC">
+<title>Análises da água: quem terminou</title>
+<style>
+  :root {
+    --bg: #e7ede9;
+    --card: #ffffff;
+    --ink: #17251e;
+    --muted: #5b6f64;
+    --line: #ccd9cf;
+    --panel: #173f4d;
+    --panel-all: #14663a;
+    --panel-err: #7c2d1e;
+    --ringc: #ffc94d;
+    --done: #177245;
+    --done-bg: #e4f3ea;
+    --on-done: #ffffff;
+    --chip-bg: #edf1ed;
+    --send: #e8590c;
+    --on-send: #ffffff;
+    --err: #b3271a;
+    --err-bg: #fbeae7;
+    --toast-bg: #12241b;
+    --undo: #ffb020;
+    --undo-ink: #231300;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0c1210;
+      --card: #151d19;
+      --ink: #e6efe9;
+      --muted: #9db3a6;
+      --line: #27352c;
+      --panel: #0f303c;
+      --panel-all: #0e4d2c;
+      --panel-err: #5f2015;
+      --ringc: #ffc94d;
+      --done: #4cc38a;
+      --done-bg: #103527;
+      --on-done: #06241a;
+      --chip-bg: #1d2921;
+      --send: #ffa94d;
+      --on-send: #2b1200;
+      --err: #ff8a7a;
+      --err-bg: #3d1a14;
+      --toast-bg: #e6efe9;
+      --undo: #ffb020;
+      --undo-ink: #231300;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body {
+    margin: 0;
+    padding: 22px 16px 44px;
+    padding-bottom: max(44px, env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+    background: var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.4;
+    -webkit-text-size-adjust: 100%;
+  }
+  main { max-width: 1080px; margin: 0 auto; }
+
+  /* ── Cabeçalho + estado de sincronização ────────── */
+  header.top {
+    display: flex; flex-wrap: wrap;
+    align-items: flex-start; justify-content: space-between;
+    gap: 10px 20px;
+    margin-bottom: 20px;
+  }
+  h1 { margin: 0 0 4px; font-size: 1.65rem; line-height: 1.2; letter-spacing: -.01em; }
+  .lead { margin: 0; color: var(--muted); font-size: 1.02rem; max-width: 34em; }
+
+  #sync {
+    display: inline-flex; align-items: center; gap: 8px;
+    max-width: 100%;
+    padding: 8px 8px 8px 12px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: .9rem; color: var(--muted);
+  }
+  #sync-text { min-width: 0; }
+  #retry { flex: none; white-space: nowrap; }
+  #sync .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--muted); flex: none;
+  }
+  #sync.ok { color: var(--ink); }
+  #sync.ok .dot { background: var(--done); }
+  #sync.saving .dot { background: var(--undo); animation: dotpulse 1s ease-in-out infinite; }
+  #sync.error { color: var(--err); border-color: var(--err); font-weight: 600; }
+  #sync.error .dot { background: var(--err); }
+  @keyframes dotpulse { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+  #retry {
+    min-height: 32px;
+    padding: 4px 12px;
+    font: inherit; font-size: .85rem; font-weight: 600;
+    color: var(--err);
+    background: transparent;
+    border: 1px solid var(--err);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  #retry[hidden] { display: none; }
+  #retry:disabled { opacity: .6; cursor: default; }
+  #retry:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+  /* ── Esquema principal: painel + estações ───────── */
+  .layout { display: grid; gap: 20px; }
+  @media (min-width: 920px) {
+    .layout { grid-template-columns: 350px 1fr; align-items: start; }
+    #panel { position: sticky; top: 22px; }
+  }
+
+  /* ── Painel de resumo ───────────────────────────── */
+  #panel {
+    --ring: 96px;
+    background: var(--panel);
+    color: #fff;
+    border-radius: 18px;
+    padding: 22px;
+    transition: background-color .3s;
+  }
+  #panel.all { background: var(--panel-all); --ringc: #8ce99a; }
+  #panel.err { background: var(--panel-err); --ringc: #ffb59d; }
+  @media (min-width: 920px) {
+    #panel { --ring: 148px; padding: 28px 24px; }
+  }
+  .panel-flex { display: flex; align-items: center; gap: 20px; }
+  @media (min-width: 920px) {
+    .panel-flex { flex-direction: column; text-align: center; gap: 16px; }
+  }
+  .ringwrap { position: relative; width: var(--ring); height: var(--ring); flex: none; }
+  .ring { width: var(--ring); height: var(--ring); transform: rotate(-90deg); display: block; }
+  .ring circle { fill: none; stroke-width: 10; }
+  .ring-bg { stroke: rgba(255, 255, 255, .25); }
+  .ring-fg {
+    stroke: var(--ringc);
+    stroke-linecap: round;
+    stroke-dasharray: 326.73;
+    stroke-dashoffset: 326.73;
+    transition: stroke-dashoffset .5s ease, stroke .3s;
+  }
+  .ring-center {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; line-height: 1.1;
+  }
+  #ring-num { font-size: 1.45rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+  @media (min-width: 920px) { #ring-num { font-size: 2rem; } }
+  .ring-label { font-size: .78rem; opacity: .85; }
+  #panel-title { margin: 0; font-size: 1.45rem; font-weight: 800; line-height: 1.2; }
+  @media (min-width: 920px) { #panel-title { font-size: 1.7rem; } }
+  #panel-sub { margin: 6px 0 0; font-size: 1rem; opacity: .92; min-height: 1.2em; }
+
+  /* ── Botão ENVIADO ──────────────────────────────── */
+  #send {
+    display: block; width: 100%;
+    margin: 20px 0 0; padding: 18px 16px;
+    font: inherit; color: var(--on-send);
+    background: var(--send);
+    border: 0; border-radius: 14px;
+    cursor: pointer;
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  #send[hidden] { display: none; }
+  #send .t { display: block; font-size: 2rem; font-weight: 800; line-height: 1.1; letter-spacing: .02em; }
+  #send .s { display: block; margin-top: 6px; font-size: .92rem; font-weight: 500; }
+  #send:hover { filter: brightness(1.08); }
+  #send:active { transform: scale(.98); }
+  #send:disabled { opacity: .6; animation: none; cursor: default; }
+  #send:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(232, 89, 12, .45); }
+    50% { box-shadow: 0 0 0 12px rgba(232, 89, 12, 0); }
+  }
+
+  /* ── Cartões das estações ───────────────────────── */
+  .stations-head { margin: 2px 2px 12px; }
+  .stations-head h2 { margin: 0; font-size: 1.15rem; }
+  .stations-head p { margin: 2px 0 0; color: var(--muted); font-size: .92rem; }
+  ul#list {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; gap: 12px;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 78px;
+    padding: 14px 18px;
+    font: inherit; text-align: left;
+    color: var(--ink);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    cursor: pointer;
+    transition: background-color .2s, border-color .2s, opacity .15s;
+  }
+  .row:hover:not(:disabled) { border-color: var(--done); background: var(--done-bg); }
+  .row:disabled { cursor: default; }
+  .row:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  li.done .row { background: var(--done-bg); border-color: var(--done); }
+  li.pending .row { opacity: .55; }
+  .box {
+    width: 36px; height: 36px;
+    border: 2px solid var(--muted);
+    border-radius: 9px;
+    background: var(--card);
+    position: relative;
+    flex: none;
+    transition: background-color .15s, border-color .15s;
+  }
+  .box::after {
+    content: "";
+    position: absolute;
+    left: 11px; top: 5px;
+    width: 9px; height: 18px;
+    border: solid var(--on-done);
+    border-width: 0 4px 4px 0;
+    transform: rotate(45deg) scale(0);
+    transition: transform .15s;
+  }
+  li.done .box { background: var(--done); border-color: var(--done); }
+  li.done .box::after { transform: rotate(45deg) scale(1); }
+  .name { font-size: 1.18rem; font-weight: 600; flex: 1; min-width: 0; }
+  .meta { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex: none; }
+  .chip {
+    font-size: .78rem; font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--chip-bg);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  li.done .chip { background: var(--done); color: var(--on-done); }
+  .when { font-size: .82rem; color: var(--muted); white-space: nowrap; min-height: 1em; }
+
+  /* ── Linha de estado e ações secundárias ────────── */
+  #status { margin: 16px 2px 0; font-size: .92rem; color: var(--muted); min-height: 1.3em; }
+  #status.err { color: var(--err); font-weight: 600; }
+  .actions {
+    display: flex; flex-wrap: wrap; gap: 14px 28px;
+    margin-top: 18px;
+  }
+  .action-group { max-width: 420px; }
+  #reset, #download {
+    min-height: 44px;
+    padding: 12px 16px;
+    font: inherit; font-size: .95rem;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  #reset:hover, #download:hover { border-color: var(--muted); }
+  #reset:focus-visible, #download:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  #reset:disabled { opacity: .55; cursor: default; }
+  .hint { margin: 6px 2px 0; font-size: .86rem; color: var(--muted); }
+
+  /* ── Toast de desfazer (fixo, não deforma a página) */
+  #toast {
+    position: fixed;
+    left: 50%;
+    bottom: max(18px, env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+    transform: translateX(-50%);
+    z-index: 900;
+    display: flex; align-items: center; gap: 10px;
+    width: max-content; max-width: min(92vw, 540px);
+    padding: 10px 10px 10px 16px;
+    background: var(--toast-bg);
+    color: var(--bg);
+    border-radius: 12px;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, .35);
+    font-size: .98rem;
+  }
+  @media (prefers-color-scheme: dark) { #toast { color: var(--ink); } }
+  #toast[hidden] { display: none; }
+  #toast-text { flex: 1; }
+  #toast-undo {
+    flex: none;
+    min-height: 42px;
+    padding: 8px 16px;
+    font: inherit; font-weight: 700;
+    color: var(--undo-ink);
+    background: var(--undo);
+    border: 0; border-radius: 9px;
+    cursor: pointer;
+  }
+  #toast-close {
+    flex: none;
+    width: 38px; height: 38px;
+    font: inherit; font-size: 1.15rem; line-height: 1;
+    color: inherit;
+    background: transparent;
+    border: 0; border-radius: 9px;
+    cursor: pointer;
+    opacity: .75;
+  }
+  #toast-undo:focus-visible, #toast-close:focus-visible { outline: 3px solid var(--undo); outline-offset: 2px; }
+  #toast-undo:disabled, #toast-close:disabled { opacity: .55; cursor: default; }
+
+  /* ── Diálogo de confirmação ─────────────────────── */
+  #dialog-backdrop {
+    position: fixed; inset: 0; z-index: 950;
+    display: flex; align-items: flex-end; justify-content: center;
+    padding: 16px;
+    background: rgba(0, 0, 0, .5);
+  }
+  #dialog-backdrop[hidden] { display: none; }
+  #dialog {
+    width: 100%; max-width: 384px;
+    background: var(--card); color: var(--ink);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .35);
+  }
+  @media (min-width: 640px) {
+    #dialog-backdrop { align-items: center; }
+  }
+  #dialog-text { margin: 0; font-size: 1.12rem; font-weight: 600; line-height: 1.35; }
+  #dialog .actions { display: flex; gap: 12px; margin-top: 20px; }
+  #dialog .actions button {
+    flex: 1;
+    min-height: 48px;
+    padding: 10px 14px;
+    font: inherit; font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  #dialog-cancel { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  #dialog-ok { background: var(--err); color: #fff; border: 0; }
+  #dialog-ok.send { background: var(--send); color: var(--on-send); }
+  #dialog .actions button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+  /* ── Celebração ─────────────────────────────────── */
+  #fx {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 1000;
+    background: rgba(5, 8, 25, .62);
+    opacity: 0; transition: opacity .4s;
+  }
+  #fx.on { opacity: 1; }
+  #cheer {
+    position: fixed; left: 50%; top: 40%;
+    transform: translate(-50%, -50%);
+    width: 90%; text-align: center;
+    font-size: clamp(2rem, 9vw, 4rem); font-weight: 800; line-height: 1.1;
+    color: #fff; text-shadow: 0 2px 16px rgba(0, 0, 0, .7);
+    pointer-events: none; z-index: 1001; opacity: 0;
+  }
+  #cheer.show { animation: cheer 3.4s ease-out forwards; }
+  @keyframes cheer {
+    0%   { opacity: 0; transform: translate(-50%, -50%) scale(.6); }
+    15%  { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
+    25%  { transform: translate(-50%, -50%) scale(1); }
+    80%  { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div>
+      <h1>Análises da água: quem terminou</h1>
+      <p class="lead">Quando terminar de registar os dados no seu ficheiro, assinale a sua estação de rega. O que interessa é saber se já estão todos prontos.</p>
+    </div>
+    <div id="sync" class="loading" role="status" aria-live="polite">
+      <span class="dot" aria-hidden="true"></span>
+      <span id="sync-text">A ligar…</span>
+      <button id="retry" type="button" hidden>Tentar novamente</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <section id="panel" class="wait" aria-live="polite">
+      <div class="panel-flex">
+        <div class="ringwrap" aria-hidden="true">
+          <svg class="ring" viewBox="0 0 120 120">
+            <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+            <circle class="ring-fg" id="ring-fg" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="ring-center">
+            <span id="ring-num">–</span>
+            <span class="ring-label">concluídas</span>
+          </div>
+        </div>
+        <div>
+          <p id="panel-title">A carregar…</p>
+          <p id="panel-sub"></p>
+        </div>
+      </div>
+      <button id="send" type="button" hidden>
+        <span class="t">ENVIADO!!!</span>
+        <span class="s">Carregue só depois de enviar os ficheiros aos agrónomos</span>
+      </button>
+    </section>
+
+    <section aria-label="Estações de rega">
+      <div class="stations-head">
+        <h2>Estações de rega</h2>
+        <p>Toque ou clique numa estação para a marcar como concluída — ou para retirar a marcação.</p>
+      </div>
+      <ul id="list"></ul>
+    </section>
+  </div>
+
+  <div id="status" role="status" aria-live="polite"></div>
+
+  <div class="actions">
+    <div class="action-group">
+      <button id="reset" type="button" disabled>Nova ronda de análises: limpar todas as marcações</button>
+      <p class="hint">As marcações limpam-se sozinhas à meia-noite. Use este botão para limpar antes, depois de enviar os ficheiros aos agrónomos.</p>
+    </div>
+    <div class="action-group">
+      <button id="download" type="button">Descarregar o ficheiro HTML desta página</button>
+      <p class="hint">Ficheiro único e autónomo: pode ser publicado tal como está, por exemplo no GitHub Pages.</p>
+    </div>
+  </div>
+</main>
+
+<div id="toast" role="status" hidden>
+  <span id="toast-text"></span>
+  <button id="toast-undo" type="button">Desfazer</button>
+  <button id="toast-close" type="button" aria-label="Fechar aviso">×</button>
+</div>
+
+<div id="dialog-backdrop" hidden>
+  <div id="dialog" role="alertdialog" aria-modal="true" aria-labelledby="dialog-text">
+    <p id="dialog-text"></p>
+    <div class="actions">
+      <button id="dialog-cancel" type="button">Cancelar</button>
+      <button id="dialog-ok" type="button">OK</button>
+    </div>
+  </div>
+</div>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="cheer" aria-hidden="true">Enviado!<br>Obrigado a todos!</div>
+
+<script>
+  "use strict";
+
+  // ── Configuração ─────────────────────────────────────────────
+  // A mesma base de dados partilhada da página original: as marcações
+  // feitas aqui aparecem na página antiga e vice-versa.
+  var DB_URL = "https://registo-de-rega-22aea-default-rtdb.europe-west1.firebasedatabase.app";
+
+  var STATIONS = [
+    { id: "alcaria-viveiro", name: "Alcaria - VIVEIRO" },
+    { id: "alcaria-nova",    name: "Alcaria - NOVA" },
+    { id: "taliscas",        name: "Taliscas" },
+    { id: "complettec",      name: "Complettec" },
+    { id: "famidan",         name: "Famidan" }
+  ];
+
+  var POLL_MS = 15000;      // verificar mudanças de 15 em 15 segundos
+  var TIME_ZONE = "Europe/Lisbon";
+  var RING_C = 326.73;      // 2π × 52 (anel de progresso)
+  var UNDO_MS = 8000;       // tempo para carregar em «Desfazer»
+  // ─────────────────────────────────────────────────────────────
+
+  var BASE = DB_URL.replace(/\/+$/, "");
+
+  // Início do dia de hoje em Europe/Lisbon (meia-noite), em epoch ms.
+  // Uma marcação só conta se for de hoje; as de dias anteriores
+  // aparecem como não feitas, como na página original.
+  function dayStartMs(now) {
+    var parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: TIME_ZONE,
+      year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", second: "2-digit",
+      hourCycle: "h23"
+    }).formatToParts(new Date(now));
+    function get(type) {
+      for (var i = 0; i < parts.length; i++) if (parts[i].type === type) return Number(parts[i].value);
+      return 0;
+    }
+    var wallAsUtc = Date.UTC(get("year"), get("month") - 1, get("day"), get("hour"), get("minute"), get("second")) - (now % 1000);
+    var offset = wallAsUtc - now;
+    var midnightWallAsUtc = Date.UTC(get("year"), get("month") - 1, get("day"));
+    return midnightWallAsUtc - offset;
+  }
+
+  function isFreshMark(data, dayStart) {
+    return !!(data && data.done === true && typeof data.at === "number" && isFinite(data.at) && data.at >= dayStart);
+  }
+  function isFreshSent(sent, dayStart) {
+    return !!(sent && typeof sent.at === "number" && isFinite(sent.at) && sent.at >= dayStart);
+  }
+
+  function hhmm(ts) {
+    return new Date(ts).toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit", timeZone: TIME_ZONE });
+  }
+  function hhmmss(ts) {
+    return new Date(ts).toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: TIME_ZONE });
+  }
+  function lisbonDayKey(ts) {
+    return new Intl.DateTimeFormat("en-GB", { timeZone: TIME_ZONE, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(ts));
+  }
+  function fmtWhen(ts) {
+    if (!ts) return "";
+    var time = hhmm(ts);
+    if (lisbonDayKey(ts) === lisbonDayKey(Date.now())) return "hoje, " + time;
+    var date = new Intl.DateTimeFormat("pt-PT", { timeZone: TIME_ZONE, day: "2-digit", month: "2-digit" }).format(new Date(ts));
+    return date + ", " + time;
+  }
+  function cloneVal(v) {
+    if (v === undefined || v === null) return null;
+    return JSON.parse(JSON.stringify(v));
+  }
+
+  // ── Estado ───────────────────────────────────────────────────
+  var $list = document.getElementById("list");
+  var $panel = document.getElementById("panel");
+  var $panelTitle = document.getElementById("panel-title");
+  var $panelSub = document.getElementById("panel-sub");
+  var $ringNum = document.getElementById("ring-num");
+  var $ringFg = document.getElementById("ring-fg");
+  var $sync = document.getElementById("sync");
+  var $syncText = document.getElementById("sync-text");
+  var $retry = document.getElementById("retry");
+  var $status = document.getElementById("status");
+  var $send = document.getElementById("send");
+  var $reset = document.getElementById("reset");
+  var $toast = document.getElementById("toast");
+  var $toastText = document.getElementById("toast-text");
+  var $toastUndo = document.getElementById("toast-undo");
+  var $toastClose = document.getElementById("toast-close");
+
+  var rows = {};          // id -> { li, btn, when, chip, station }
+  var pending = {};       // id -> true enquanto grava
+  var anyPending = false;
+  var loaded = false;     // já recebemos dados pelo menos uma vez
+  var loadFailed = false; // o primeiro carregamento falhou
+  var lastStatus = null;  // último objeto /status recebido
+  var statusSticky = false; // erros de gravação ficam até à próxima ação
+  var sending = false;
+  var clearing = false;
+
+  // ── Rede (REST do Firebase, igual à página original) ────────
+  function fetchWithTimeout(url, options, ms) {
+    options = options || {};
+    if (window.AbortController) {
+      var ctrl = new AbortController();
+      options.signal = ctrl.signal;
+      setTimeout(function () { ctrl.abort(); }, ms || 12000);
+    }
+    return fetch(url, options);
+  }
+
+  function loadStatus() {
+    return fetchWithTimeout(BASE + "/status.json", { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function (data) {
+      return (data && typeof data === "object" && !Array.isArray(data)) ? data : {};
+    });
+  }
+
+  function putValue(path, value) {
+    return fetchWithTimeout(BASE + path, {
+      method: "PUT",
+      body: JSON.stringify(value === undefined ? null : value)
+    }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+    });
+  }
+
+  function saveStation(id, value) { return putValue("/status/" + id + ".json", value); }
+  function clearStatus() { return putValue("/status.json", null); }
+
+  // ── Estado de sincronização (sempre visível) ─────────────────
+  function setSync(state, text) {
+    $sync.className = state;
+    $syncText.textContent = text;
+    $retry.hidden = state !== "error";
+  }
+  function updateSyncAfterRefresh() {
+    if (anyPending || sending || clearing) {
+      setSync("saving", "A guardar…");
+    } else {
+      setSync("ok", "Sincronizado às " + hhmmss(Date.now()));
+    }
+  }
+
+  // ── Linha de estado ──────────────────────────────────────────
+  function setStatus(text, isError, sticky) {
+    $status.textContent = text;
+    $status.className = isError ? "err" : "";
+    statusSticky = !!sticky;
+  }
+
+  // ── Cartões das estações ─────────────────────────────────────
+  function buildRows() {
+    STATIONS.forEach(function (s) {
+      var li = document.createElement("li");
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "row";
+      btn.disabled = true;
+      btn.setAttribute("aria-pressed", "false");
+      btn.setAttribute("aria-label", s.name + ": por concluir");
+
+      var box = document.createElement("span");
+      box.className = "box";
+      box.setAttribute("aria-hidden", "true");
+      var name = document.createElement("span");
+      name.className = "name";
+      name.textContent = s.name;
+      var meta = document.createElement("span");
+      meta.className = "meta";
+      var chip = document.createElement("span");
+      chip.className = "chip";
+      chip.textContent = "Por concluir";
+      var when = document.createElement("span");
+      when.className = "when";
+      meta.appendChild(chip);
+      meta.appendChild(when);
+
+      btn.appendChild(box);
+      btn.appendChild(name);
+      btn.appendChild(meta);
+      btn.addEventListener("click", function () { onRowTap(s); });
+      li.appendChild(btn);
+      $list.appendChild(li);
+      rows[s.id] = { li: li, btn: btn, when: when, chip: chip, station: s };
+    });
+  }
+
+  function setRow(id, done, at) {
+    var r = rows[id];
+    r.li.classList.toggle("done", done);
+    r.btn.setAttribute("aria-pressed", done ? "true" : "false");
+    r.btn.setAttribute("aria-label", r.station.name + (done ? ": concluído" : ": por concluir"));
+    r.chip.textContent = done ? "Concluído" : "Por concluir";
+    r.when.textContent = done ? fmtWhen(at) : "";
+  }
+
+  function syncControls() {
+    var busy = !loaded || anyPending || dialogState !== null;
+    STATIONS.forEach(function (s) { rows[s.id].btn.disabled = busy; });
+    $reset.disabled = !loaded || anyPending || sending || clearing;
+    $send.disabled = sending;
+    $toastUndo.disabled = anyPending || sending || clearing;
+    $toastClose.disabled = anyPending || sending || clearing;
+  }
+
+  function apply(status) {
+    lastStatus = status;
+    var dayStart = dayStartMs(Date.now());
+    var doneCount = 0;
+    var waiting = [];
+    STATIONS.forEach(function (s) {
+      if (pending[s.id]) {
+        // Enquanto grava, mantém o aspeto otimista do cartão.
+        if (rows[s.id].li.classList.contains("done")) doneCount++; else waiting.push(s.name);
+        return;
+      }
+      var mark = status[s.id];
+      var fresh = isFreshMark(mark, dayStart);
+      setRow(s.id, fresh, fresh ? mark.at : null);
+      if (fresh) doneCount++; else waiting.push(s.name);
+    });
+
+    $ringNum.textContent = doneCount + " de " + STATIONS.length;
+    $ringFg.style.strokeDashoffset = String(RING_C * (1 - doneCount / STATIONS.length));
+
+    var allDone = waiting.length === 0;
+    var sentFresh = allDone && isFreshSent(status._sent, dayStart);
+    $send.hidden = !(allDone && !sentFresh);
+
+    if (sentFresh) {
+      $panel.className = "all";
+      $panelTitle.textContent = "Ficheiros enviados";
+      $panelSub.textContent = "Enviados às " + hhmm(status._sent.at) + ". Não é preciso enviar de novo.";
+    } else if (allDone) {
+      $panel.className = "all";
+      $panelTitle.textContent = "Todos terminaram";
+      $panelSub.textContent = "Já pode enviar os ficheiros aos agrónomos.";
+    } else {
+      $panel.className = "wait";
+      $panelTitle.textContent = "Ainda faltam " + waiting.length;
+      $panelSub.textContent = "A aguardar: " + waiting.join(", ") + ".";
+    }
+    syncControls();
+  }
+
+  function showLoadError() {
+    loadFailed = true;
+    $panel.className = "err";
+    $panelTitle.textContent = "Sem ligação à base de dados";
+    $panelSub.textContent = "Não foi possível carregar as marcações. Verifique a ligação à internet.";
+    $ringNum.textContent = "–";
+    $ringFg.style.strokeDashoffset = String(RING_C);
+    setSync("error", "Sem ligação — a tentar novamente");
+    setStatus("Sem ligação à base de dados. As marcações podem estar desatualizadas.", true, false);
+  }
+
+  function refresh() {
+    return loadStatus().then(function (status) {
+      var wasFailed = loadFailed;
+      loaded = true;
+      loadFailed = false;
+      apply(status);
+      updateSyncAfterRefresh();
+      if (wasFailed && !statusSticky) setStatus("Ligação restabelecida.", false, false);
+    }).catch(function () {
+      if (!loaded) {
+        showLoadError();
+      } else {
+        setSync("error", "Sem ligação — a tentar novamente");
+        if (!statusSticky) {
+          setStatus("Sem ligação à base de dados. As marcações podem estar desatualizadas.", true, false);
+        }
+      }
+    });
+  }
+
+  // ── Diálogo de confirmação (na própria página) ───────────────
+  var $backdrop = document.getElementById("dialog-backdrop");
+  var $dialogText = document.getElementById("dialog-text");
+  var $dialogOk = document.getElementById("dialog-ok");
+  var $dialogCancel = document.getElementById("dialog-cancel");
+  var dialogState = null; // { kind: "send"|"clear" }
+  var lastFocus = null;
+
+  function openDialog(state, text, okLabel, isSend) {
+    dialogState = state;
+    lastFocus = document.activeElement;
+    $dialogText.textContent = text;
+    $dialogOk.textContent = okLabel;
+    $dialogOk.className = isSend ? "send" : "";
+    $backdrop.hidden = false;
+    syncControls();
+    $dialogOk.focus();
+  }
+  function closeDialog() {
+    dialogState = null;
+    $backdrop.hidden = true;
+    syncControls();
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  $dialogCancel.addEventListener("click", closeDialog);
+  $backdrop.addEventListener("click", function (e) { if (e.target === $backdrop) closeDialog(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && dialogState) closeDialog();
+  });
+  $dialogOk.addEventListener("click", function () {
+    var d = dialogState;
+    closeDialog();
+    if (!d) return;
+    if (d.kind === "send") doSend();
+    else if (d.kind === "clear") doClear();
+  });
+
+  // ── Desfazer (toast fixo, não deforma a página) ──────────────
+  var undoData = null;   // { station, wasMark, prevStation, prevSent }
+  var undoTimer = null;
+  var undoBusy = false;
+
+  function hideToast() {
+    if (undoTimer) { clearTimeout(undoTimer); undoTimer = null; }
+    undoData = null;
+    $toast.hidden = true;
+  }
+  function showUndo(station, wasMark, prevStation, prevSent) {
+    undoData = { station: station, wasMark: wasMark, prevStation: prevStation, prevSent: prevSent };
+    $toastText.textContent = wasMark
+      ? "«" + station.name + "» marcada como concluída."
+      : "Marcação de «" + station.name + "» removida.";
+    $toast.hidden = false;
+    if (undoTimer) clearTimeout(undoTimer);
+    undoTimer = setTimeout(hideToast, UNDO_MS);
+  }
+  $toastClose.addEventListener("click", hideToast);
+  $toastUndo.addEventListener("click", function () {
+    if (!undoData || undoBusy) return;
+    var u = undoData;
+    hideToast();
+    undoBusy = true;
+
+    pending[u.station.id] = true;
+    anyPending = true;
+    rows[u.station.id].li.classList.add("pending");
+    var fresh = isFreshMark(u.prevStation, dayStartMs(Date.now()));
+    setRow(u.station.id, fresh, fresh ? u.prevStation.at : null);
+    setSync("saving", "A guardar…");
+    syncControls();
+
+    saveStation(u.station.id, u.prevStation).then(function () {
+      // Desfazer uma remoção também repõe o estado «enviado» anterior,
+      // porque remover uma marcação o tinha limpo.
+      if (!u.wasMark) return saveStation("_sent", u.prevSent);
+    }).then(function () {
+      setStatus("Ação desfeita: a marcação ficou como estava.", false, false);
+    }).catch(function () {
+      setStatus("Não foi possível desfazer. Verifique a ligação à internet e tente novamente.", true, true);
+    }).then(function () {
+      delete pending[u.station.id];
+      anyPending = Object.keys(pending).length > 0;
+      rows[u.station.id].li.classList.remove("pending");
+      undoBusy = false;
+      refresh();
+    });
+  });
+
+  // ── Ações ────────────────────────────────────────────────────
+  function onRowTap(station) {
+    if (!loaded || anyPending || dialogState) return;
+    var mark = lastStatus ? lastStatus[station.id] : null;
+    var done = isFreshMark(mark, dayStartMs(Date.now()));
+    // Marcar e desmarcar são diretos; um toque errado corrige-se
+    // com o botão «Desfazer» que aparece a seguir.
+    doSetStation(station, !done);
+  }
+
+  function doSetStation(station, wantDone) {
+    // Guarda os valores anteriores exatos para o «Desfazer» repor
+    // a base de dados tal como estava (inclui o «enviado»).
+    var prevStation = cloneVal(lastStatus ? lastStatus[station.id] : null);
+    var prevSent = cloneVal(lastStatus ? lastStatus._sent : null);
+    hideToast();
+
+    pending[station.id] = true;
+    anyPending = true;
+    rows[station.id].li.classList.add("pending");
+    setRow(station.id, wantDone, wantDone ? Date.now() : null);
+    setSync("saving", "A guardar…");
+    syncControls();
+
+    var value = wantDone ? { done: true, at: Date.now() } : null;
+    saveStation(station.id, value).then(function () {
+      if (!wantDone) return saveStation("_sent", null); // retirar uma marcação limpa o "enviado"
+    }).then(function () {
+      setStatus("Guardado.", false, false);
+      showUndo(station, wantDone, prevStation, prevSent);
+    }).catch(function () {
+      setStatus("Não foi possível guardar. Verifique a ligação à internet e tente novamente.", true, true);
+    }).then(function () {
+      delete pending[station.id];
+      anyPending = Object.keys(pending).length > 0;
+      rows[station.id].li.classList.remove("pending");
+      syncControls();
+      refresh();
+    });
+  }
+
+  function doSend() {
+    unlockAudio(); // tem de ser dentro do gesto do utilizador, antes de qualquer espera
+    sending = true;
+    setSync("saving", "A guardar…");
+    syncControls();
+    loadStatus().then(function (st) {
+      var dayStart = dayStartMs(Date.now());
+      if (isFreshSent(st._sent, dayStart)) {
+        setStatus("Já foi marcado como enviado às " + hhmm(st._sent.at) + ".", false, false);
+        apply(st);
+        return null;
+      }
+      return saveStation("_sent", { at: Date.now() }).then(function () {
+        celebrate();
+        setStatus("Marcado como enviado.", false, false);
+      });
+    }).catch(function () {
+      setStatus("Não foi possível guardar. Verifique a ligação à internet e tente novamente.", true, true);
+    }).then(function () {
+      sending = false;
+      refresh();
+    });
+  }
+
+  function doClear() {
+    hideToast();
+    clearing = true;
+    setSync("saving", "A guardar…");
+    syncControls();
+    clearStatus().then(function () {
+      setStatus("Todas as marcações foram limpas.", false, false);
+    }).catch(function () {
+      setStatus("Não foi possível limpar. Tente novamente.", true, true);
+    }).then(function () {
+      clearing = false;
+      refresh();
+    });
+  }
+
+  $send.addEventListener("click", function () {
+    if (!loaded || sending || dialogState) return;
+    openDialog(
+      { kind: "send" },
+      "Confirma que os ficheiros já foram enviados aos agrónomos?",
+      "Sim, já enviei",
+      true
+    );
+  });
+
+  $reset.addEventListener("click", function () {
+    if (!loaded || clearing || dialogState) return;
+    openDialog(
+      { kind: "clear" },
+      "Limpar as marcações de todas as estações?",
+      "Limpar tudo",
+      false
+    );
+  });
+
+  $retry.addEventListener("click", function () {
+    $retry.disabled = true;
+    setSync("loading", "A ligar…");
+    if (!loaded) {
+      $panel.className = "wait";
+      $panelTitle.textContent = "A carregar…";
+      $panelSub.textContent = "";
+    }
+    refresh().then(function () { $retry.disabled = false; });
+  });
+
+  // O navegador avisa quando a ligação cai ou volta.
+  window.addEventListener("offline", function () {
+    setSync("error", "Sem ligação à internet — a tentar novamente");
+  });
+  window.addEventListener("online", function () {
+    setSync("loading", "A ligar…");
+    refresh();
+  });
+
+  document.getElementById("download").addEventListener("click", function () {
+    // Serializa uma cópia limpa da página (sem as linhas geradas nem
+    // estados temporários), pronta a publicar tal como está.
+    var clone = document.documentElement.cloneNode(true);
+    function q(sel) { return clone.querySelector(sel); }
+    var cList = q("#list"); if (cList) cList.innerHTML = "";
+    var cSend = q("#send"); if (cSend) cSend.hidden = true;
+    var cToast = q("#toast"); if (cToast) cToast.hidden = true;
+    var cBackdrop = q("#dialog-backdrop"); if (cBackdrop) cBackdrop.hidden = true;
+    var cFx = q("#fx"); if (cFx) cFx.classList.remove("on");
+    var cCheer = q("#cheer"); if (cCheer) cCheer.classList.remove("show");
+    var cSync = q("#sync"); if (cSync) cSync.className = "loading";
+    var cSyncText = q("#sync-text"); if (cSyncText) cSyncText.textContent = "A ligar…";
+    var cRetry = q("#retry"); if (cRetry) cRetry.hidden = true;
+    var cPanel = q("#panel"); if (cPanel) cPanel.className = "wait";
+    var cTitle = q("#panel-title"); if (cTitle) cTitle.textContent = "A carregar…";
+    var cSub = q("#panel-sub"); if (cSub) cSub.textContent = "";
+    var cRingNum = q("#ring-num"); if (cRingNum) cRingNum.textContent = "–";
+    var cRingFg = q("#ring-fg"); if (cRingFg) cRingFg.style.strokeDashoffset = String(RING_C);
+    var cStatus = q("#status"); if (cStatus) { cStatus.textContent = ""; cStatus.className = ""; }
+    var cReset = q("#reset"); if (cReset) cReset.disabled = true;
+
+    var html = "<!doctype html>\n" + clone.outerHTML;
+    var blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "index.html";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  });
+
+  // ── Celebração: fanfarra (Web Audio) e fogo de artifício ────
+  var audioCtx = null;
+  function unlockAudio() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audioCtx = audioCtx || new AC();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+    } catch (e) {}
+  }
+
+  function fanfare() {
+    try {
+      unlockAudio();
+      if (!audioCtx) return;
+      var ac = audioCtx, t0 = ac.currentTime + 0.05;
+
+      var master = ac.createGain();
+      master.gain.value = 0.22;
+      master.connect(ac.destination);
+      var filter = ac.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.value = 2400;
+      filter.connect(master);
+
+      function note(freq, start, dur, vol) {
+        [0, 4].forEach(function (detune) {
+          var o = ac.createOscillator();
+          o.type = "sawtooth";
+          o.frequency.value = freq;
+          o.detune.value = detune;
+          var g = ac.createGain();
+          var a = t0 + start, b = a + dur;
+          g.gain.setValueAtTime(0, a);
+          g.gain.linearRampToValueAtTime(vol, a + 0.03);
+          g.gain.setValueAtTime(vol, Math.max(a + 0.03, b - 0.1));
+          g.gain.linearRampToValueAtTime(0, b);
+          o.connect(g);
+          g.connect(filter);
+          o.start(a);
+          o.stop(b + 0.02);
+        });
+      }
+
+      // «ta-ta-ta-TAAA, ta-ta-TAAAAA»
+      note(392.00, 0.00, 0.15, 0.5);
+      note(392.00, 0.18, 0.15, 0.5);
+      note(392.00, 0.36, 0.15, 0.5);
+      note(523.25, 0.54, 0.55, 0.6);
+      note(523.25, 1.15, 0.15, 0.5);
+      note(659.25, 1.33, 0.15, 0.5);
+      [523.25, 659.25, 783.99, 1046.50].forEach(function (f) { note(f, 1.52, 1.1, 0.35); });
+
+      // Estalidos do fogo de artifício
+      for (var i = 0; i < 9; i++) {
+        var len = Math.floor(ac.sampleRate * 0.25);
+        var buf = ac.createBuffer(1, len, ac.sampleRate);
+        var d = buf.getChannelData(0);
+        for (var k = 0; k < len; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / len, 3);
+        var src = ac.createBufferSource();
+        src.buffer = buf;
+        var g2 = ac.createGain();
+        g2.gain.value = 0.5;
+        src.connect(g2);
+        g2.connect(master);
+        src.start(t0 + 0.7 + i * 0.4);
+      }
+    } catch (e) {}
+  }
+
+  function fireworks(duration, done) {
+    var c = document.getElementById("fx");
+    var ctx = c.getContext("2d");
+    if (!ctx) { if (done) done(); return; }
+    var dpr = window.devicePixelRatio || 1;
+    var W = window.innerWidth, H = window.innerHeight;
+    c.width = W * dpr;
+    c.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    var parts = [];
+    function burst() {
+      var x = W * (0.15 + Math.random() * 0.7);
+      var y = H * (0.12 + Math.random() * 0.4);
+      var hue = Math.random() * 360;
+      for (var i = 0; i < 80; i++) {
+        var a = Math.random() * Math.PI * 2;
+        var sp = 1.5 + Math.random() * 5;
+        parts.push({
+          x: x, y: y,
+          vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+          life: 1, hue: hue + Math.random() * 40, r: 1.5 + Math.random() * 2
+        });
+      }
+    }
+
+    var start = performance.now();
+    var last = start, nextBurst = start;
+    function frame(now) {
+      var dt = Math.min(2.5, (now - last) / 16.7);
+      last = now;
+      var elapsed = now - start;
+      if (elapsed < duration && now >= nextBurst) {
+        burst();
+        nextBurst = now + 280 + Math.random() * 250;
+      }
+
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.fillStyle = "rgba(0,0,0,0.22)";
+      ctx.fillRect(0, 0, W, H);
+      ctx.globalCompositeOperation = "lighter";
+
+      var drag = Math.pow(0.985, dt);
+      for (var i = parts.length - 1; i >= 0; i--) {
+        var p = parts[i];
+        p.vx *= drag;
+        p.vy = p.vy * drag + 0.07 * dt;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.life -= 0.012 * dt;
+        if (p.life <= 0) { parts.splice(i, 1); continue; }
+        ctx.fillStyle = "hsla(" + p.hue + ",100%,60%," + p.life + ")";
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (elapsed < duration || parts.length) {
+        requestAnimationFrame(frame);
+      } else {
+        ctx.clearRect(0, 0, W, H);
+        if (done) done();
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function celebrate() {
+    fanfare();
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var fx = document.getElementById("fx");
+    var cheer = document.getElementById("cheer");
+    fx.classList.add("on");
+    cheer.classList.remove("show");
+    void cheer.offsetWidth;
+    cheer.classList.add("show");
+    fireworks(5000, function () { fx.classList.remove("on"); });
+  }
+
+  // ── Arranque ─────────────────────────────────────────────────
+  buildRows();
+  syncControls();
+  refresh();
+  setInterval(refresh, POLL_MS);
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) refresh();
+  });
+</script>
+</body>
+</html>
